@@ -1,7 +1,6 @@
 package indi.nyp.utils;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.util.Base64Utils;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -10,6 +9,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.util.Base64;
 
 @Slf4j
 public class AESUtils {
@@ -58,7 +58,7 @@ public class AESUtils {
             // 加密
             byte[] result = cipher.doFinal(byteContent);
             // 通过Base64转码返回
-            return Base64Utils.encodeToString(result);
+            return Base64.getEncoder().encodeToString(result);
         } catch (Exception e) {
             log.error("encrypt error ", e);
         }
@@ -81,7 +81,7 @@ public class AESUtils {
             //使用密钥初始化，设置为解密模式
             cipher.init(Cipher.DECRYPT_MODE, getSecretKey(password));
             //执行操作
-            byte[] result = cipher.doFinal(Base64Utils.decodeFromString(content));
+            byte[] result = cipher.doFinal(Base64.getDecoder().decode(content));
             return new String(result, StandardCharsets.UTF_8);
         } catch (Exception e) {
             log.error("decrypt error ", e);
@@ -117,4 +117,3 @@ public class AESUtils {
     }
 
 }
-
