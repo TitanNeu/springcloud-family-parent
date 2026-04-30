@@ -28,13 +28,17 @@ import java.util.Map;
 public class ConsumerController {
     @Autowired
     RestTemplate restTemplate;
-    @Value("${name}")
+    @Value("${name:local-demo}")
     private String name;
     @GetMapping(value = "/getConfig")
     public String testConfig(){
         return name;
     }
-
+    @GetMapping(value = "/consumer/gateway/test1")
+    public String gatewayTest() {
+        final String url = "http://spring-cloud-gateway/proxy/test1";
+        return restTemplate.getForObject(url, String.class);
+    }
     @GetMapping(value = "/consumer/test1")
     public String invokeRemoteMethod() {
         final String url = "http://eureka-client-user-service/provider/test1";
@@ -86,5 +90,4 @@ public class ConsumerController {
 
 
 }
-
 

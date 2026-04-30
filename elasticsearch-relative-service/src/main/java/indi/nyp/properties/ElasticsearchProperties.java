@@ -3,7 +3,7 @@ package indi.nyp.properties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * @program: springcloud-family-parent
@@ -195,4 +195,3 @@ public class ElasticsearchProperties {
         this.keepAliveTime = keepAliveTime;
     }
 }
-
