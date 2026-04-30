@@ -1,14 +1,11 @@
 import com.RedisRelativeApp;
 import com.daddy.concurrent.utils.ThreadPoolUtils;
-import com.daddy.service.concurrent.MultiThreadWriteBitmap;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,7 +22,6 @@ import java.util.concurrent.ThreadPoolExecutor;
  * @Date 2021/5/18 16:07
  * @Version 1.0
  **/
-@RunWith(SpringRunner.class)
 @SpringBootTest(classes = RedisRelativeApp.class)
 @Slf4j
 public class RedisTest {

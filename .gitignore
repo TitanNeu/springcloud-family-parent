@@ -5,3 +5,4 @@
 /eureka-service-provider/target/
 /redis-relative-service/target/
 /springcloud-config-server/target/
+/.idea/

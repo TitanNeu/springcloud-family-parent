@@ -12,13 +12,6 @@
     <groupId>indi.nyp</groupId>
     <artifactId>eureka-server-zone</artifactId>
 
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-    </properties>
-
-
-
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
